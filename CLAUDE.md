@@ -24,10 +24,14 @@ Build deps: GTK4 dev headers, gtk4-layer-shell, libpulse, pipewire, fftw, cmake,
 - Feature branches (`feat/...`) — for changes intended to be submitted upstream as PRs
 
 ### Contributing upstream
-1. Branch from `master`: `git checkout master && git checkout -b feat/my-change`
-2. Make changes, commit, push: `git push origin feat/my-change`
-3. Open PR against upstream: `gh pr create --repo wayle-rs/wayle`
-4. After merging upstream, sync: `git fetch upstream && git checkout master && git merge upstream/master`
+The fork is public. Ask the user before pushing, releasing, or opening or commenting on a PR. An upstream PR branches from `master` as `feat/...` and targets `wayle-rs/wayle` (`gh pr create --repo wayle-rs/wayle`).
+
+PR conventions: `CONTRIBUTING-UPSTREAM.md`. PR screenshots use the exact config values the PR description shows; generate real load to trigger thresholds rather than lowering them.
+
+### Keeping the fork close to upstream
+- Before building a fork-local fix, check upstream issues and recent commits. When upstream ships a fix, adopt it and drop ours, even if that means rebasing and re-releasing.
+- Keep fork commits few and consolidated. Packaging tweaks go in the fork-chore commit.
+- Delete upstream's `.github/workflows/` on the fork, and again after a sync adds new ones. Releases go through tatara, so they only produce failing runs.
 
 ### Syncing upstream into fork
 ```bash
@@ -73,9 +77,6 @@ tatara release --skip-remote-build --server grahamcube
 # 3. Build remotely with the correct registered project name
 #    (builds, packages, and publishes to the tatara repo)
 tatara build-remote wayle-agrahamlincoln v0.X.Y --server grahamcube
-
-# 4. Install/update on any machine with tatara repo configured
-sudo pacman -Syu wayle-agrahamlincoln
 ```
 
 ### Local build (for development iteration)
@@ -95,6 +96,6 @@ wayle panel restart
 
 ### Build server notes
 - grahamcube must have build deps installed: `gtk4 gtk4-layer-shell libpulse pipewire fftw clang cmake cargo pkg-config`
-- The PKGBUILD inits git submodules (cava) and unsets `LDFLAGS`/`CFLAGS` to fix `aws-lc-sys` linking
+- The PKGBUILD inits git submodules (cava).
 - Remote builds use the `agrahamlincoln` branch (set as default on the fork)
 - Force-pushed tags require manual `git fetch --tags -f` on the build server if cached
